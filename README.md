@@ -1,10 +1,16 @@
-# Erlotinib response prediction from gene expression
+# Predicting erlotinib response from gene expression
 
-A research portfolio project prepared for **Hamza Ahmed**, with AI assistance.
+**Does pretreatment gene expression improve prediction beyond tissue of origin?**
 
-**Question:** can pretreatment gene expression predict drug-response AUC in held-out cancer cell lines and improve on simple baselines?
+On 141 held-out cancer cell lines, the random forest reduced root mean squared error (RMSE) by **16%** relative to tissue-only ridge regression, from 0.0499 to 0.0419. The target was the area under a laboratory dose-response curve. The model has no external or patient-level validation.
 
-Start with [Research_Summary.md](Research_Summary.md), or open the downloaded [Research_Report.html](Research_Report.html) in a browser. The [executed notebook](Erlotinib_Response_Study.ipynb) includes code, saved figures and verification. Read the [learning guide](docs/learning_guide.md) to practice explaining the work.
+[Research summary](Research_Summary.md) · [Executed notebook](Erlotinib_Response_Study.ipynb) · [Test metrics](results/test_metrics.csv) · [Saved predictions](results/test_predictions.csv) · [Validation checks](results/validation_receipt.json)
+
+## How the test set stayed separate
+
+The study covered **701 cell lines from 26 tissues**. Model selection used five-fold grouped cross-validation on 560 development lines. Each fold selected 1,000 high-variance genes from its training data. The remaining 141 lines were reserved for final evaluation.
+
+[Split manifest](results/split_manifest.csv) · [Cross-validation scores](results/cv_summary.csv) · [Model selection record](results/model_selection.json)
 
 ## Held-out results
 | Model | Test RMSE | Test R-squared |
@@ -14,7 +20,7 @@ Start with [Research_Summary.md](Research_Summary.md), or open the downloaded [R
 | Elastic Net | 0.0443 | 0.334 |
 | Random Forest | 0.0419 | 0.404 |
 
-Random Forest was selected from development CV before test evaluation. Its paired RMSE difference versus tissue-only ridge was -0.0080 (95% conditional bootstrap interval -0.0119 to -0.0039). Lower RMSE is better. These are regression errors, not accuracy percentages. The model still misses some relatively sensitive models; see the prediction/error plot in the report.
+Random Forest was selected from development CV before test evaluation. Its paired RMSE difference versus tissue-only ridge was -0.0080 (95% conditional bootstrap interval -0.0119 to -0.0039). Lower RMSE is better. These are regression errors, not accuracy percentages. The model still missed some sensitive cell lines. The [prediction and error plot](results/figures/04_predictions_and_errors.png) shows where predictions diverged from observations.
 
 ![Held-out model comparison](results/figures/03_test_error.png)
 
@@ -49,9 +55,8 @@ The shareable ZIP excludes `data/`, `.venv/` and `models/`; the downloader regen
 Use a copy for reproduction: regenerated model and report outputs replace existing files, while a changed frozen split or source hash stops the workflow. Setting `DRUG_DATA_DIR` allows a different local data directory. `-SkipDownload` is only for a complete existing data directory. The default notebook independently verifies and plots saved outputs; switch its `RUN_FULL_ANALYSIS` variable to `True` to repeat model fitting.
 
 ## Attribution
-Data originate from Sanger/GDSC and Broad/CCLE resources. See source URLs and reuse notes in [docs/sources.md](docs/sources.md). Code, analysis and documentation were prepared with AI assistance. This is not a published paper, clinical tool, wet-lab experiment or claim of independent biomarker discovery. Explain your own contribution accurately when presenting the work.
+Data originate from Sanger/GDSC and Broad/CCLE resources. See source URLs and reuse notes in [docs/sources.md](docs/sources.md). Code, analysis and documentation were prepared with AI assistance. This exploratory portfolio study uses existing cell-line data. See the [learning guide](docs/learning_guide.md) for a walkthrough.
 
-## Related research projects
+## More research
 
-- [Project 1: TCGA-LUAD expression and survival](https://github.com/HamzaAhmed-bio/tcga-luad-expression-survival)
-- [Project 3: Single-cell lung cancer](https://github.com/HamzaAhmed-bio/single-cell-lung-cancer)
+[Hamza Ahmed](https://github.com/HamzaAhmed-bio) · [Single-cell lung cancer analysis](https://github.com/HamzaAhmed-bio/single-cell-lung-cancer) · [Lung adenocarcinoma and survival](https://github.com/HamzaAhmed-bio/tcga-luad-expression-survival)
